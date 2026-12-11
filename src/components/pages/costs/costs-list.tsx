@@ -283,6 +283,7 @@ const CostsListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'amount',
+			valueFormatter: (value: string | number) => Number(value).toLocaleString('fr-MA') + ' MAD',
 			headerName: t.common.amount,
 			flex: 0.9,
 			minWidth: 110,
@@ -297,6 +298,7 @@ const CostsListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'date',
+			valueFormatter: (value: string | null) => formatDate(value),
 			headerName: t.common.date,
 			flex: 0.9,
 			minWidth: 110,
@@ -331,6 +333,7 @@ const CostsListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'building_nom',
+			valueFormatter: (value: string | null) => value ?? '—',
 			headerName: t.locaux.residence,
 			flex: 1,
 			minWidth: 120,
@@ -350,6 +353,7 @@ const CostsListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'created_by_user_name',
+			valueFormatter: (value: string | null) => value ?? '—',
 			headerName: t.common.createdBy,
 			flex: 1,
 			minWidth: 100,

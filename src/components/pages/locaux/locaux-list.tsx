@@ -233,6 +233,7 @@ const LocauxListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'building_nom',
+			valueFormatter: (value: string | null) => value || '—',
 			headerName: t.locaux.residence,
 			flex: 0.8,
 			minWidth: 120,
@@ -247,6 +248,7 @@ const LocauxListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'type_local',
+			valueFormatter: (value: 'Bureau' | 'Magasin') => t.rawData.localTypes[LOCAL_TYPE_LABEL_KEYS[value]] ?? value,
 			headerName: t.common.type,
 			flex: 0.7,
 			minWidth: 100,
@@ -268,6 +270,7 @@ const LocauxListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'prix_achat',
+			valueFormatter: (value: string | number) => Number(value).toLocaleString('fr-MA') + ' MAD',
 			headerName: t.locaux.purchasePrice,
 			flex: 1,
 			minWidth: 120,
@@ -282,6 +285,7 @@ const LocauxListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'prix_location_mensuel',
+			valueFormatter: (value: string | number) => Number(value).toLocaleString('fr-MA') + ' MAD',
 			headerName: t.locaux.monthlyRent,
 			flex: 1,
 			minWidth: 120,
@@ -296,6 +300,7 @@ const LocauxListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'en_location',
+			valueFormatter: (value: boolean) => value ? t.locaux.inRental : t.common.free,
 			headerName: t.common.status,
 			flex: 0.7,
 			minWidth: 100,
@@ -311,6 +316,7 @@ const LocauxListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'locataire_nom',
+			valueFormatter: (value: string | null) => value || '—',
 			headerName: t.locaux.tenantName,
 			flex: 1,
 			minWidth: 120,
@@ -324,6 +330,7 @@ const LocauxListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'rentabilite',
+			valueFormatter: (value: number | null) => value == null ? '—' : value + '%',
 			headerName: t.locaux.profitability,
 			flex: 0.8,
 			minWidth: 100,

@@ -185,6 +185,7 @@ const BuildingsListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'date_created',
+			valueFormatter: (value: string | null) => formatDate(value),
 			headerName: t.common.creationDate,
 			flex: 1,
 			minWidth: 140,
@@ -197,6 +198,7 @@ const BuildingsListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'created_by_user_name',
+			valueFormatter: (value: string | null) => value || '—',
 			headerName: t.common.createdBy,
 			flex: 1,
 			minWidth: 140,

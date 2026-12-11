@@ -204,6 +204,7 @@ const ReservationsListClient: FC<SessionProps> = ({ session }) => {
 	const columns: GridColDef[] = [
 		{
 			field: 'apartment_nom',
+			valueFormatter: (value: string | null) => value ?? '—',
 			headerName: t.reservations.columnAppartment,
 			flex: 0.8,
 			minWidth: 100,
@@ -235,6 +236,7 @@ const ReservationsListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'check_in',
+			valueFormatter: (value: string | null) => formatDate(value),
 			headerName: t.reservations.columnCheckIn,
 			flex: 0.9,
 			minWidth: 110,
@@ -249,6 +251,7 @@ const ReservationsListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'check_out',
+			valueFormatter: (value: string | null) => formatDate(value),
 			headerName: t.reservations.columnCheckOut,
 			flex: 0.9,
 			minWidth: 110,
@@ -263,6 +266,7 @@ const ReservationsListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'nights',
+			valueFormatter: (value: number | null) => value ?? '—',
 			headerName: t.reservations.columnNights,
 			flex: 0.5,
 			minWidth: 70,
@@ -273,6 +277,7 @@ const ReservationsListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'amount',
+			valueFormatter: (value: string | number) => Number(value).toLocaleString('fr-MA') + ' MAD',
 			headerName: t.reservations.columnAmount,
 			flex: 0.9,
 			minWidth: 110,
@@ -307,6 +312,7 @@ const ReservationsListClient: FC<SessionProps> = ({ session }) => {
 		},
 		{
 			field: 'notes',
+			valueFormatter: (value: string | null) => normalizeNotes(value) || '—',
 			headerName: t.reservations.notes,
 			flex: 0.9,
 			minWidth: 130,

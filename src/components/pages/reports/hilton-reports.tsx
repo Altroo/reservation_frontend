@@ -1,4 +1,5 @@
 'use client';
+import HiltonReportPrintPreview from './hilton-report-print-preview';
 import { useTranslateTextsMutation } from '@/store/services/aiAssistant';
 
 import { runAsyncWithErrorHandler } from '@/utils/runWithCleanup';
@@ -184,6 +185,7 @@ const HiltonReportsClient: FC<SessionProps> = ({ session }) => {
 	const [translateTexts] = useTranslateTextsMutation();
 	const { onSuccess, onError, onInfo } = useToast();
 	const [printingId, setPrintingId] = useState<number | null>(null);
+	const [printPreview, setPrintPreview] = useState<{ title: string; html: string } | null>(null);
 
 	const today = formatLocalDate(new Date());
 	const [startDate, setStartDate] = useState('');
@@ -599,11 +601,8 @@ const HiltonReportsClient: FC<SessionProps> = ({ session }) => {
 	);
 
 	const printReport = async (report: HiltonReportType) => {
-		if (typeof window === 'undefined' || printingId !== null) return;
-		const win = window.open('', '_blank', 'width=980,height=1200');
-		if (!win) return;
+		if (printingId !== null) return;
 		setPrintingId(report.id);
-		win.document.body.textContent = language === 'fr' ? 'Préparation du PDF en cours…' : 'Preparing PDF…';
 		const translated: Record<string, string> = {};
 		const readTranslations = createSavedTranslationsReader();
 		try {
@@ -626,7 +625,6 @@ const HiltonReportsClient: FC<SessionProps> = ({ session }) => {
 				}
 			}
 		} catch (error) {
-			win.close();
 			showPdfError(
 				error,
 				onError,
@@ -686,9 +684,7 @@ const HiltonReportsClient: FC<SessionProps> = ({ session }) => {
 			})
 			.join('');
 		const title = `${t.hiltonReports.reportNumber(report.id)} - ${printDate(report.end_date)}`;
-		win.document.open();
-		if (win.closed) return;
-		win.document.write(`
+		const html = `
 			<!doctype html>
 			<html>
 				<head>
@@ -820,10 +816,8 @@ const HiltonReportsClient: FC<SessionProps> = ({ session }) => {
 					</main>
 				</body>
 			</html>
-		`);
-		win.document.close();
-		win.focus();
-		window.setTimeout(() => win.print(), 250);
+		`;
+		setPrintPreview({ title, html });
 	};
 
 	return (
@@ -1183,6 +1177,15 @@ const HiltonReportsClient: FC<SessionProps> = ({ session }) => {
 						</>
 					)}
 				</Dialog>
+
+				{printPreview && (
+					<HiltonReportPrintPreview
+						{...printPreview}
+						closeLabel={t.common.close}
+						printLabel={t.hiltonReports.printPdf}
+						onClose={() => setPrintPreview(null)}
+					/>
+				)}
 
 				<Dialog open={Boolean(editReport)} onClose={() => setEditReport(null)} fullWidth maxWidth="md">
 					<DialogTitle>{t.hiltonReports.editReport}</DialogTitle>
